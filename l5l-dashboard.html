@@ -348,7 +348,7 @@ function renderCombined() {
 
     <div class="section-header"><span>Income</span></div>
     <div class="grid g3">
-      ${kpi('Collected Co$', i.collectedCo, 'm2', 'Income Statements · Current Actual')}
+      ${kpi('Collected Co$', i.collectedCo, 'm2', 'Command MEC · Closed Co$')}
       ${kpi('Collected BTF (Admin Fees)', i.collectedBtf, 'm2', 'Acct 8-0040 · Current Actual')}
       ${kpi('Collected Other OI', i.collectedOtherOi, 'm2', 'Total OI minus BTF')}
     </div>
@@ -482,11 +482,12 @@ function renderMC(mc) {
 
   return `
     ${p2Exceeded ? `<div class="alert-bar">⚠ &nbsp;P2 Alert: Co$ Offboarded YTD (${money(q.p2.co)}) has exceeded the annual goal of ${money(q.p2.coGoal)}</div>` : ''}
+    ${mc.note ? `<div class="note-bar">${esc(mc.note)}</div>` : ''}
     ${noData ? `<div class="note-bar">${esc(mc.name)} figures haven’t been loaded yet. This tab uses the same layout as Pembroke Pines and will fill in once its reports are added.</div>` : ''}
 
     <div class="section-header"><span>Income</span></div>
     <div class="grid g3">
-      <div class="cell"><div class="kpi-label">Collected Co$</div><div class="kpi-value${cls(i.collectedCo)}">${money(i.collectedCo, true)}</div><div class="kpi-sub">Income Statement · Current Actual</div></div>
+      <div class="cell"><div class="kpi-label">Collected Co$</div><div class="kpi-value${cls(i.collectedCo)}">${money(i.collectedCo, true)}</div><div class="kpi-sub">Command MEC · Closed Co$</div></div>
       <div class="cell"><div class="kpi-label">Collected BTF (Admin Fees)</div><div class="kpi-value${cls(i.collectedBtf)}">${money(i.collectedBtf, true)}</div><div class="kpi-sub">Acct 8-0040 · Current Actual</div></div>
       <div class="cell"><div class="kpi-label">Collected Other OI</div><div class="kpi-value${cls(i.collectedOtherOi)}">${money(i.collectedOtherOi, true)}</div><div class="kpi-sub">Total OI minus BTF · Current Actual</div></div>
     </div>
@@ -552,7 +553,7 @@ function renderMC(mc) {
       </div>
     </div>
 
-    <div class="section-header"><span>Recruiting Pipeline · Oct MTD</span></div>
+    <div class="section-header"><span>Recruiting Pipeline · ${PERIOD.slice(0, 3)} MTD</span></div>
     <div class="grid g3">
       <div class="cell">
         <div class="kpi-label" style="margin-bottom:8px;">R0 / R1</div>
