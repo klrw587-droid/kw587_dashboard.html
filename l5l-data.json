@@ -1,6 +1,18 @@
 {
-  "period": "October 2026",
-  "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct"],
+  "period": "November 2026",
+  "months": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov"
+  ],
   "marketCenters": [
     {
       "id": "weston",
@@ -8,50 +20,164 @@
       "code": "MC245",
       "address": null,
       "updated": null,
-      "income": { "collectedCo": null, "collectedBtf": null, "collectedOtherOi": null, "projectedCo": null, "projectedBtf": null },
+      "income": {
+        "collectedCo": null,
+        "collectedBtf": null,
+        "collectedOtherOi": null,
+        "projectedCo": null,
+        "projectedBtf": null
+      },
       "production": {
         "nextMo": null,
-        "listings": { "units": null, "vol": null },
-        "written": { "units": null, "vol": null },
-        "closed": { "units": null, "vol": null }
+        "listings": {
+          "units": null,
+          "vol": null
+        },
+        "written": {
+          "units": null,
+          "vol": null
+        },
+        "closed": {
+          "units": null,
+          "vol": null
+        }
       },
-      "growth": { "grossR1": null, "grossR2": null, "recruitedNames": null, "offboarded": null, "offboardedNames": null, "net": null, "count": null, "countDate": null },
-      "recruiting": { "r1Appts": null, "r1Gross": null, "r2Appts": null, "r2Gross": null, "added": null, "addedNames": null, "removed": null },
+      "growth": {
+        "grossR1": null,
+        "grossR2": null,
+        "recruitedNames": null,
+        "offboarded": null,
+        "offboardedNames": null,
+        "net": null,
+        "count": null,
+        "countDate": null
+      },
+      "recruiting": {
+        "r1Appts": null,
+        "r1Gross": null,
+        "r2Appts": null,
+        "r2Gross": null,
+        "added": null,
+        "addedNames": null,
+        "removed": null
+      },
       "p411": {
-        "p1": { "agentsGoal": null, "coGoal": null, "agents": null, "co": null },
-        "p2": { "agentsGoal": null, "coGoal": null, "agents": null, "co": null },
-        "p3": { "text": null, "unplugged": null }
+        "p1": {
+          "agentsGoal": null,
+          "coGoal": null,
+          "agents": null,
+          "co": null
+        },
+        "p2": {
+          "agentsGoal": null,
+          "coGoal": null,
+          "agents": null,
+          "co": null
+        },
+        "p3": {
+          "text": null,
+          "unplugged": null
+        }
       },
-      "trends": { "co": null, "units": null }
+      "trends": {
+        "co": null,
+        "units": null
+      }
     },
     {
       "id": "pines",
       "name": "Pembroke Pines",
       "code": "MC587",
       "address": "880 SW 145th Ave Suite 102 · Pembroke Pines, FL 33027 · 954.237.0400",
-      "updated": "Oct 27, 2026 · 3:43 PM",
-      "income": { "collectedCo": 32248.18, "collectedBtf": 3600, "collectedOtherOi": 6715, "projectedCo": 20304.45, "projectedBtf": 1500 },
+      "updated": "Nov 19, 2026 · 10:55 AM",
+      "note": "November MTD as of Nov 19. Co$, production and growth lead from Command Month End Close (the Income Statement lags until posting — it shows $23,821.50 Co$). BTF and Other OI from the Income Statement. Projected BTF, next-month income and recruiting appointments are pending.",
+      "income": {
+        "collectedCo": 28327.9,
+        "collectedBtf": 1800.0,
+        "collectedOtherOi": 6650.0,
+        "projectedCo": 29233.22,
+        "projectedBtf": null
+      },
       "production": {
-        "nextMo": 8387.36,
-        "listings": { "units": 32, "vol": 18790199 },
-        "written": { "units": 49, "vol": 13571287 },
-        "closed": { "units": 44, "vol": 15019888 }
+        "nextMo": null,
+        "listings": {
+          "units": 8,
+          "vol": 3426999
+        },
+        "written": {
+          "units": 48,
+          "vol": 14418067
+        },
+        "closed": {
+          "units": 37,
+          "vol": 8166292
+        }
       },
       "growth": {
-        "grossR1": 6, "grossR2": 0,
-        "recruitedNames": "Christian Moore Casso, Ruby Hernandez, Gorette Goncalves, Kevin Tenney, Bethany Tenney, Steven Nogradi",
-        "offboarded": 2, "offboardedNames": "Lucenda Roper, Yvesnola Joseph",
-        "net": 4, "count": 171, "countDate": "As of Oct 27"
+        "grossR1": 0,
+        "grossR2": 0,
+        "recruitedNames": null,
+        "offboarded": 4,
+        "offboardedNames": "Portia DeBride, Bernice Joseph, Esther Dumond, Carlos Delgado",
+        "net": -4,
+        "count": 167,
+        "countDate": "As of Nov 19"
       },
-      "recruiting": { "r1Appts": 12, "r1Gross": 6, "r2Appts": 1, "r2Gross": 0, "added": 6, "addedNames": "Moore Casso, Hernandez, Goncalves, K. Tenney, B. Tenney, Nogradi", "removed": 2 },
+      "recruiting": {
+        "r1Appts": null,
+        "r1Gross": null,
+        "r2Appts": null,
+        "r2Gross": null,
+        "added": 0,
+        "addedNames": null,
+        "removed": 4
+      },
       "p411": {
-        "p1": { "agentsGoal": 103, "coGoal": 364120, "agents": 48, "co": 89000 },
-        "p2": { "agentsGoal": 63, "coGoal": 81092, "agents": 53, "co": 126077 },
-        "p3": { "text": "Tell our story through social media via agent interviews, classes & videography", "unplugged": 18, "viewership": 370 }
+        "p1": {
+          "agentsGoal": 103,
+          "coGoal": 364120,
+          "agents": 48,
+          "co": 89000
+        },
+        "p2": {
+          "agentsGoal": 63,
+          "coGoal": 81092,
+          "agents": 53,
+          "co": 126077
+        },
+        "p3": {
+          "text": "Tell our story through social media via agent interviews, classes & videography",
+          "unplugged": 18,
+          "viewership": 370
+        }
       },
       "trends": {
-        "co": [26621, 24430, 25133, 66019, 55031, 37234, 59866, 55101, 71170, 32248],
-        "units": [34, 52, 48, 44, 79, 54, 65, 60, 69, 44]
+        "co": [
+          26621,
+          24430,
+          25133,
+          66019,
+          55031,
+          37234,
+          59866,
+          55101,
+          71170,
+          32248,
+          28328
+        ],
+        "units": [
+          34,
+          52,
+          48,
+          44,
+          79,
+          54,
+          65,
+          60,
+          69,
+          44,
+          37
+        ]
       }
     },
     {
@@ -60,21 +186,69 @@
       "code": "MC632",
       "address": null,
       "updated": null,
-      "income": { "collectedCo": null, "collectedBtf": null, "collectedOtherOi": null, "projectedCo": null, "projectedBtf": null },
+      "income": {
+        "collectedCo": null,
+        "collectedBtf": null,
+        "collectedOtherOi": null,
+        "projectedCo": null,
+        "projectedBtf": null
+      },
       "production": {
         "nextMo": null,
-        "listings": { "units": null, "vol": null },
-        "written": { "units": null, "vol": null },
-        "closed": { "units": null, "vol": null }
+        "listings": {
+          "units": null,
+          "vol": null
+        },
+        "written": {
+          "units": null,
+          "vol": null
+        },
+        "closed": {
+          "units": null,
+          "vol": null
+        }
       },
-      "growth": { "grossR1": null, "grossR2": null, "recruitedNames": null, "offboarded": null, "offboardedNames": null, "net": null, "count": null, "countDate": null },
-      "recruiting": { "r1Appts": null, "r1Gross": null, "r2Appts": null, "r2Gross": null, "added": null, "addedNames": null, "removed": null },
+      "growth": {
+        "grossR1": null,
+        "grossR2": null,
+        "recruitedNames": null,
+        "offboarded": null,
+        "offboardedNames": null,
+        "net": null,
+        "count": null,
+        "countDate": null
+      },
+      "recruiting": {
+        "r1Appts": null,
+        "r1Gross": null,
+        "r2Appts": null,
+        "r2Gross": null,
+        "added": null,
+        "addedNames": null,
+        "removed": null
+      },
       "p411": {
-        "p1": { "agentsGoal": null, "coGoal": null, "agents": null, "co": null },
-        "p2": { "agentsGoal": null, "coGoal": null, "agents": null, "co": null },
-        "p3": { "text": null, "unplugged": null }
+        "p1": {
+          "agentsGoal": null,
+          "coGoal": null,
+          "agents": null,
+          "co": null
+        },
+        "p2": {
+          "agentsGoal": null,
+          "coGoal": null,
+          "agents": null,
+          "co": null
+        },
+        "p3": {
+          "text": null,
+          "unplugged": null
+        }
       },
-      "trends": { "co": null, "units": null }
+      "trends": {
+        "co": null,
+        "units": null
+      }
     }
   ]
 }
