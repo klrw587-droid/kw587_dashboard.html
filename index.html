@@ -232,8 +232,8 @@ table.pend { width: 100%; border-collapse: collapse; min-width: 640px; }
    DATA — one record per market center. Update values here.
    null = not yet reported (shows as “—”).
    ============================================================ */
-const PERIOD = 'November 2026';
-const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov'];
+const PERIOD = 'December 2026';
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
 function emptyMC(id, name, code) {
   return {
@@ -244,7 +244,8 @@ function emptyMC(id, name, code) {
     recruiting: { r1Appts: null, r1Gross: null, r2Appts: null, r2Gross: null, added: null, addedNames: null, removed: null },
     p411: { p1: { agentsGoal: null, coGoal: null, agents: null, co: null }, p2: { agentsGoal: null, coGoal: null, agents: null, co: null }, p3: { text: null, unplugged: null } },
     trends: { co: null, units: null },
-    pending: null
+    pending: null,
+    annual: null
   };
 }
 
@@ -253,49 +254,79 @@ const MCS = [
   {
     id: 'pines', name: 'Pembroke Pines', code: 'MC587',
     address: '880 SW 145th Ave Suite 102 · Pembroke Pines, FL 33027 · 954.237.0400',
-    updated: 'Nov 30, 2026 · 4:47 PM',
-    pendingAsOf: 'Dec 1, 2026',
+    updated: 'Dec 2, 2026 · 5:23 PM',
+    pendingAsOf: 'Dec 2, 2026',
     pending: [
-      { txn: '6452709', agent: 'Kyanne E. Anderson', address: '4768 West Atlantic Boulevard, Margate, FL 33063', close: '11/16/2026', co: 630.00 },
-      { txn: '6466085', agent: 'Luis Arias', address: '3811 SW 69th Ave, 12-L, Miramar, FL 33023', close: '11/03/2026', co: 115.00 },
-      { txn: '6462842', agent: 'Mike Chugani', address: '18413 Southwest 1st Street, Pembroke Pines, FL 33029', close: '10/01/2026', co: 100.00 },
-      { txn: '6446687', agent: 'Mark Cintron', address: '1928 Wilson St, 3, Hollywood, FL 33020', close: '11/06/2026', co: 101.25 },
-      { txn: '6304420', agent: 'Frank Corominas', address: '8395 Southwest 73rd Avenue, 509, Miami, FL 33143', close: '11/23/2026', co: 0.00 },
-      { txn: '6466834', agent: 'Daniel Crispino', address: '2578 SW 82 AV, 101, Miramar, FL 33025', close: '11/25/2026', co: 125.00 },
-      { txn: '5997290', agent: 'Melissa Curley', address: '2341 SW 84th Ave, Davie, FL 33324', close: '11/01/2026', co: 1618.50 },
-      { txn: '6453773', agent: 'Ana Feo', address: '16679 Hemingway Dr, Weston, FL 33326', close: '11/02/2026', co: 485.62 },
-      { txn: '6469074', agent: 'Ana Feo', address: '16731 Hemingway Dr, Weston, FL 33326', close: '11/25/2026', co: 485.62 },
-      { txn: '6469175', agent: 'Roudie Gustave-Omega', address: '4001 NW 46th Way, Lauderdale Lakes, FL 33319', close: '11/23/2026', co: 2070.00 },
-      { txn: '6260163', agent: 'Stephanie Jimenez', address: '4089 Forest Hill Drive, Hollywood, FL 33026', close: '11/13/2026', co: 1698.99 },
-      { txn: '6467542', agent: 'Stephanie Jimenez', address: '10975 Northwest 27th Place, Sunrise, FL 33322', close: '11/24/2026', co: 2159.00 },
-      { txn: '6453773', agent: 'Pilar Moscoso', address: '16679 Hemingway Dr, Weston, FL 33326', close: '11/02/2026', co: 0.00 },
-      { txn: '6453773', agent: 'Hernan Moscoso PA', address: '16679 Hemingway Dr, Weston, FL 33326', close: '11/02/2026', co: 901.87 },
-      { txn: '6469074', agent: 'Hernan Moscoso PA', address: '16731 Hemingway Dr, Weston, FL 33326', close: '11/25/2026', co: 901.87 },
-      { txn: '6458591', agent: 'America Ramirez', address: '3340 N Pinewalk Dr N, 1527, Margate, FL 33063', close: '11/28/2026', co: 315.00 },
-      { txn: '6304420', agent: 'Albert Vasquez', address: '8395 Southwest 73rd Avenue, 509, Miami, FL 33143', close: '11/23/2026', co: 0.00 }
+      { txn: '6452709', agent: 'Kyanne E. Anderson', address: '4768 West Atlantic Boulevard, Margate, FL 33063', close: '12/01/2026', co: 630.00 },
+      { txn: '6466085', agent: 'Luis Arias', address: '3811 SW 69th Ave, 12-L, Miramar, FL 33023', close: '12/01/2026', co: 115.00 },
+      { txn: '6462842', agent: 'Mike Chugani', address: '18413 Southwest 1st Street, Pembroke Pines, FL 33029', close: '12/01/2026', co: 100.00 },
+      { txn: '6236048', agent: 'Mark Cintron', address: '200 NE 12th Ave, 1D, Hallandale Beach, FL 33009', close: '12/15/2026', co: 105.00 },
+      { txn: '6446687', agent: 'Mark Cintron', address: '1928 Wilson St, 3, Hollywood, FL 33020', close: '12/01/2026', co: 101.25 },
+      { txn: '6463555', agent: 'Mark Cintron', address: '8531 NW 139th Ter, 1406, Miami Lakes, FL 33016', close: '12/07/2026', co: 793.12 },
+      { txn: '6463650', agent: 'Mark Cintron', address: '4870 Northwest 102nd Avenue, 103-7, Doral, FL 33178', close: '12/02/2026', co: 918.00 },
+      { txn: '6487111', agent: 'Mark Cintron', address: '1201 Southwest 142nd Avenue, Miami, FL 33184', close: '12/10/2026', co: 1560.00 },
+      { txn: '6454071', agent: 'Linnette Colon Gonzalez', address: '320 Southwest 120th Avenue, #320, Pembroke Pines, FL 33025', close: '12/01/2026', co: 120.75 },
+      { txn: '6452524', agent: 'Frank Corominas', address: '3530 SW 22nd St, 703, Miami, FL 33145', close: '12/01/2026', co: 0.00 },
+      { txn: '6466834', agent: 'Daniel Crispino', address: '2578 SW 82 AV, 101, Miramar, FL 33025', close: '12/01/2026', co: 125.00 },
+      { txn: '5997290', agent: 'Melissa Curley', address: '2341 SW 84th Ave, Davie, FL 33324', close: '12/01/2026', co: 1618.50 },
+      { txn: '6459368', agent: 'Melissa Curley', address: '6141 Old Court Rd, 229, Boca Raton, FL 33433', close: '12/03/2026', co: 2512.50 },
+      { txn: '6469088', agent: 'Ana Feo', address: '11092 Topeka Place, Cooper City, FL 33026', close: '12/01/2026', co: 1009.80 },
+      { txn: '6469837', agent: 'Jose Fernandez', address: '900 Bay Drive, #313, Miami Beach, FL 33141', close: '12/10/2026', co: 877.50 },
+      { txn: '6469175', agent: 'Roudie Gustave-Omega', address: '4001 NW 46th Way, Lauderdale Lakes, FL 33319', close: '12/03/2026', co: 2070.00 },
+      { txn: '6262904', agent: 'Kimberlee Hernandez Roman PA', address: '14377 SW 11th St, 2610, Pembroke Pines, FL 33027', close: '12/01/2026', co: 287.50 },
+      { txn: '6479213', agent: 'Kimberlee Hernandez Roman PA', address: '11423 NW 10th St, 11423, Pembroke Pines, FL 33026', close: '12/03/2026', co: 720.00 },
+      { txn: '6478242', agent: 'Stephanie Jimenez', address: '8854 West 33rd Avenue, Hialeah, FL 33018', close: '12/09/2026', co: 3560.00 },
+      { txn: '6300927', agent: 'Hernan Moscoso PA', address: '13875 NW 20th St, Pembroke Pines, FL 33028', close: '12/09/2026', co: 4275.00 },
+      { txn: '6469088', agent: 'Hernan Moscoso PA', address: '11092 Topeka Place, Cooper City, FL 33026', close: '12/01/2026', co: 1795.20 },
+      { txn: '6486155', agent: 'Hernan Moscoso PA', address: '2048 Northwest 126th Avenue, Pembroke Pines, FL 33028', close: '12/03/2026', co: 2955.00 },
+      { txn: '6469085', agent: 'Barbara Parlavecchio', address: '6549 Sleepy Willow Way, 6549, Delray Beach, FL 33484', close: '12/16/2026', co: 300.00 },
+      { txn: '6478237', agent: 'Barbara Parlavecchio', address: '11423 Northwest 10th Street, Pembroke Pines, FL 33026', close: '12/03/2026', co: 360.00 },
+      { txn: '6482148', agent: 'Barbara Parlavecchio', address: '774 SW 120th Ave, Pembroke Pines, FL 33025', close: '12/02/2026', co: 1049.80 },
+      { txn: '6458591', agent: 'America Ramirez', address: '3340 N Pinewalk Dr N, 1527, Margate, FL 33063', close: '12/07/2026', co: 315.00 },
+      { txn: '6129336', agent: 'Sabrina Rosen', address: '20851 Boca Ridge Drive North, Boca Raton, FL 33428', close: '12/01/2026', co: 0.00 },
+      { txn: '6472801', agent: 'Liset Samper', address: '675 Northwest 85th Court, #8-111, Miami, FL 33126', close: '12/01/2026', co: 120.75 },
+      { txn: '6492589', agent: 'Barry Todtfeld', address: '740 NW 74th Ter, Margate, FL 33063', close: '12/09/2026', co: 1018.50 },
+      { txn: '6236048', agent: 'Albert Vasquez', address: '200 NE 12th Ave, 1D, Hallandale Beach, FL 33009', close: '12/15/2026', co: 0.00 },
+      { txn: '6452524', agent: 'Albert Vasquez', address: '3530 SW 22nd St, 703, Miami, FL 33145', close: '12/01/2026', co: 0.00 },
+      { txn: '6454071', agent: 'Albert Vasquez', address: '320 Southwest 120th Avenue, #320, Pembroke Pines, FL 33025', close: '12/01/2026', co: 0.00 },
+      { txn: '6463555', agent: 'Albert Vasquez', address: '8531 NW 139th Ter, 1406, Miami Lakes, FL 33016', close: '12/07/2026', co: 0.00 },
+      { txn: '6463650', agent: 'Albert Vasquez', address: '4870 Northwest 102nd Avenue, 103-7, Doral, FL 33178', close: '12/02/2026', co: 0.00 },
+      { txn: '6472801', agent: 'Albert Vasquez', address: '675 Northwest 85th Court, #8-111, Miami, FL 33126', close: '12/01/2026', co: 0.00 },
+      { txn: '6484840', agent: 'Albert Vasquez', address: '18510 NW 18th St, Pembroke Pines, FL 33029', close: '12/15/2026', co: 0.00 },
+      { txn: '6487111', agent: 'Albert Vasquez', address: '1201 Southwest 142nd Avenue, Miami, FL 33184', close: '12/10/2026', co: 0.00 },
+      { txn: '6286216', agent: 'Ben Zuber', address: '2014 NE 3RD PLACE, GAINESVILLE, FL 32641', close: '12/09/2026', co: 0.00 },
+      { txn: '6308443', agent: 'Ben Zuber', address: '1324 N 24th Ave, Hollywood, FL 33020', close: '12/02/2026', co: 0.00 }
     ],
-    note: 'November MTD as of Nov 30. Co$, production and growth from Command Month End Close (Key Metrics in balance with the KW Financial Statement; Command total projected Co$ $65,571.61 = $47,768.89 closed + $17,802.72 pending). BTF ($3,600) and Other OI ($10,250 total OI minus BTF) from the Nov 30 Income Statement, which ties to Command Co$. Growth from the Nov 30 Additions & Removals report. Projected BTF, next-month income and recruiting appointments are pending.',
-    income: { collectedCo: 47768.89, collectedBtf: 3600.00, collectedOtherOi: 6650.00, projectedCo: 17802.72, projectedBtf: null },
+    note: 'December MTD as of Dec 2. Nothing has closed or posted yet (Dec Income Statement shows $0 current). Projected Co$ is the Dec 2 Total Pending report: 31 pending units, $8.61M volume, $236,183.50 GCI → $29,413.17 Co$. Associate count carried from Nov 30. December listings, contracts written, growth, projected BTF and recruiting are pending. Annual figures are YTD from the December Income Statement (Jan–Nov).',
+    income: { collectedCo: 0, collectedBtf: 0, collectedOtherOi: 0, projectedCo: 29413.17, projectedBtf: null },
     production: {
       nextMo: null,
-      listings: { units: 14, vol: 6484899 },
-      written:  { units: 76, vol: 21392742 },
-      closed:   { units: 55, vol: 14255767 }
+      listings: { units: null, vol: null },
+      written:  { units: null, vol: null },
+      closed:   { units: 0, vol: 0 }
     },
     growth: {
-      grossR1: 0, grossR2: 0, recruitedNames: null,
-      offboarded: 4, offboardedNames: 'Portia DeBride, Bernice Joseph, Esther Dumond, Carlos Delgado',
-      net: -4, count: 167, countDate: 'As of Nov 30'
+      grossR1: null, grossR2: null, recruitedNames: null,
+      offboarded: null, offboardedNames: null,
+      net: null, count: 167, countDate: 'As of Nov 30'
     },
-    recruiting: { r1Appts: null, r1Gross: null, r2Appts: null, r2Gross: null, added: 0, addedNames: null, removed: 4 },
+    recruiting: { r1Appts: null, r1Gross: null, r2Appts: null, r2Gross: null, added: null, addedNames: null, removed: null },
+    annual: {
+      through: 'Nov 30', monthsElapsed: 11,
+      gci:         { ytd: 7042017.59, budget: 12675000.00 },
+      co:          { ytd: 613027.56,  budget: 1102725.00 },
+      otherOi:     { ytd: 223231.82,  budget: 234300.00 },
+      btf:         { ytd: 101400.00,  budget: 135000.00 },
+      ownerProfit: { ytd: 60991.89,   budget: 404532.84 }
+    },
     p411: {
       p1: { agentsGoal: 103, coGoal: 364120, agents: 48, co: 89000 },
       p2: { agentsGoal: 63, coGoal: 81092, agents: 53, co: 126077 },
       p3: { text: 'Tell our story through social media via agent interviews, classes & videography', unplugged: 18, viewership: 370 }
     },
     trends: {
-      co:    [26621, 24430, 25133, 66019, 55031, 37234, 59866, 55101, 71170, 32248, 47769],
-      units: [34, 52, 48, 44, 79, 54, 65, 60, 69, 44, 55]
+      co:    [26621, 24430, 25133, 66019, 55031, 37234, 59866, 55101, 71170, 32248, 54654, 0],
+      units: [34, 52, 48, 44, 79, 54, 65, 60, 69, 44, 55, 0]
     }
   },
   emptyMC('miami-beach', 'Miami Beach', 'MC632')
@@ -318,6 +349,28 @@ function grandTotal(i) {
   return [i.collectedCo, i.collectedBtf, i.collectedOtherOi, i.projectedCo, i.projectedBtf].filter(has).reduce((a, b) => a + b, 0);
 }
 const reporting = mc => has(mc.income.collectedCo);
+
+/* Annual: YTD actual vs annual budget (from the Income Statement YTD columns) */
+const annualCell = (label, a) => {
+  a = a || {};
+  const p = pct(a.ytd, a.budget);
+  return `<div class="cell"><div class="kpi-label">${label}</div><div class="kpi-value${cls(a.ytd)}${has(a.ytd) && a.ytd < 0 ? ' red' : ''}">${money(a.ytd, true)}</div>${has(a.budget) ? `<div class="kpi-sub">${has(p) ? p + '% of ' : ''}${money(a.budget)} annual budget</div><div class="bar" style="margin:6px 0 0;"><i style="width:${Math.min(100, Math.max(0, p || 0))}%"></i></div>` : ''}</div>`;
+};
+function annualSection(an) {
+  if (!an) return '';
+  const tag = [an.through ? 'YTD through ' + esc(an.through) : '', has(an.monthsElapsed) ? Math.round(an.monthsElapsed / 12 * 100) + '% of year elapsed' : ''].filter(Boolean).join(' · ');
+  return `
+    <div class="section-header"><span>2026 Annual · YTD vs Budget</span><span class="tag">${tag}</span></div>
+    <div class="grid g3">
+      ${annualCell('Total Income (GCI)', an.gci)}
+      ${annualCell('Company Dollar', an.co)}
+      ${annualCell('Total Other Income', an.otherOi)}
+    </div>
+    <div class="grid g2">
+      ${annualCell('Admin Fees (BTF) · Acct 8-0040', an.btf)}
+      ${annualCell('KW Owner Profit', an.ownerProfit)}
+    </div>`;
+}
 
 /* ============================================================
    L5L COMBINED + COMPARISON
@@ -351,7 +404,16 @@ function combined() {
       grossR1: S(m => m.growth.grossR1), grossR2: S(m => m.growth.grossR2),
       offboarded: S(m => m.growth.offboarded), net: S(m => m.growth.net), count: S(m => m.growth.count)
     },
-    trends: { co: sumArrays(live.map(m => m.trends.co)), units: sumArrays(live.map(m => m.trends.units)) }
+    trends: { co: sumArrays(live.map(m => m.trends.co)), units: sumArrays(live.map(m => m.trends.units)) },
+    annual: (() => {
+      const withA = live.filter(m => m.annual);
+      if (!withA.length) return null;
+      const o = { through: withA[0].annual.through, monthsElapsed: withA[0].annual.monthsElapsed };
+      ['gci', 'co', 'otherOi', 'btf', 'ownerProfit'].forEach(k => {
+        o[k] = { ytd: S(m => m.annual && m.annual[k] ? m.annual[k].ytd : null), budget: S(m => m.annual && m.annual[k] ? m.annual[k].budget : null) };
+      });
+      return o;
+    })()
   };
 }
 
@@ -410,6 +472,7 @@ function renderCombined() {
     </div>
     <div class="grand-total"><span class="label">L5L Grand Total Projected Revenue</span><span class="value">${money(gt, true)}</span></div>
     ${shareStrip}
+    ${annualSection(c.annual)}
 
     <div class="section-header"><span>Production</span></div>
     <div class="grid g4">
@@ -584,6 +647,7 @@ function renderMC(mc) {
       <div class="cell"><div class="kpi-label">Projected BTF</div><div class="kpi-value${cls(i.projectedBtf)}">${money(i.projectedBtf, true)}</div><div class="kpi-sub">BTF Spreadsheet · MTD${has(i.projectedBtf) ? '' : ' · not yet read'}</div></div>
     </div>
     <div class="grand-total"><span class="label">Grand Total Projected Revenue${(has(gt) && !has(i.projectedBtf)) ? ' · excl. Projected BTF' : ''}</span><span class="value">${money(gt, true)}</span></div>
+    ${annualSection(mc.annual)}
 
     <div class="section-header"><span>Production</span></div>
     <div class="grid g4">
