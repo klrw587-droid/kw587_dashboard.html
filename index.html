@@ -166,6 +166,20 @@ table.cmp { width: 100%; border-collapse: collapse; min-width: 680px; }
 .cmp td.tot { background: var(--bg); }
 .cmp-key { font-size: 9px; color: var(--muted); padding: 8px 20px; background: var(--panel); border-top: 1px solid var(--line); }
 
+/* PENDING TRANSACTIONS */
+.pend-wrap { overflow-x: auto; background: var(--panel); }
+table.pend { width: 100%; border-collapse: collapse; min-width: 640px; }
+.pend th { font-size: 8px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--label); text-align: left; padding: 9px 14px; border-bottom: 1px solid var(--gold); background: var(--panel); font-weight: 700; white-space: nowrap; }
+.pend td { padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 10px; color: var(--ink); vertical-align: top; }
+.pend td.id { font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+.pend td.ag { font-weight: 600; white-space: nowrap; }
+.pend td.dt { white-space: nowrap; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pend .r { text-align: right; }
+.pend td.co { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pend td.co.zero { color: var(--empty); font-weight: 500; }
+.pend tfoot td { background: var(--bg); font-weight: 700; font-size: 10px; border-bottom: none; }
+.pend-empty { background: var(--panel); padding: 18px 20px; font-size: 10px; color: var(--empty); letter-spacing: 0.06em; }
+
 [hidden] { display: none !important; }
 
 @media (max-width: 820px) {
@@ -229,7 +243,8 @@ function emptyMC(id, name, code) {
     growth: { grossR1: null, grossR2: null, recruitedNames: null, offboarded: null, offboardedNames: null, net: null, count: null, countDate: null },
     recruiting: { r1Appts: null, r1Gross: null, r2Appts: null, r2Gross: null, added: null, addedNames: null, removed: null },
     p411: { p1: { agentsGoal: null, coGoal: null, agents: null, co: null }, p2: { agentsGoal: null, coGoal: null, agents: null, co: null }, p3: { text: null, unplugged: null } },
-    trends: { co: null, units: null }
+    trends: { co: null, units: null },
+    pending: null
   };
 }
 
@@ -239,6 +254,26 @@ const MCS = [
     id: 'pines', name: 'Pembroke Pines', code: 'MC587',
     address: '880 SW 145th Ave Suite 102 · Pembroke Pines, FL 33027 · 954.237.0400',
     updated: 'Nov 30, 2026 · 4:47 PM',
+    pendingAsOf: 'Dec 1, 2026',
+    pending: [
+      { txn: '6452709', agent: 'Kyanne E. Anderson', address: '4768 West Atlantic Boulevard, Margate, FL 33063', close: '11/16/2026', co: 630.00 },
+      { txn: '6466085', agent: 'Luis Arias', address: '3811 SW 69th Ave, 12-L, Miramar, FL 33023', close: '11/03/2026', co: 115.00 },
+      { txn: '6462842', agent: 'Mike Chugani', address: '18413 Southwest 1st Street, Pembroke Pines, FL 33029', close: '10/01/2026', co: 100.00 },
+      { txn: '6446687', agent: 'Mark Cintron', address: '1928 Wilson St, 3, Hollywood, FL 33020', close: '11/06/2026', co: 101.25 },
+      { txn: '6304420', agent: 'Frank Corominas', address: '8395 Southwest 73rd Avenue, 509, Miami, FL 33143', close: '11/23/2026', co: 0.00 },
+      { txn: '6466834', agent: 'Daniel Crispino', address: '2578 SW 82 AV, 101, Miramar, FL 33025', close: '11/25/2026', co: 125.00 },
+      { txn: '5997290', agent: 'Melissa Curley', address: '2341 SW 84th Ave, Davie, FL 33324', close: '11/01/2026', co: 1618.50 },
+      { txn: '6453773', agent: 'Ana Feo', address: '16679 Hemingway Dr, Weston, FL 33326', close: '11/02/2026', co: 485.62 },
+      { txn: '6469074', agent: 'Ana Feo', address: '16731 Hemingway Dr, Weston, FL 33326', close: '11/25/2026', co: 485.62 },
+      { txn: '6469175', agent: 'Roudie Gustave-Omega', address: '4001 NW 46th Way, Lauderdale Lakes, FL 33319', close: '11/23/2026', co: 2070.00 },
+      { txn: '6260163', agent: 'Stephanie Jimenez', address: '4089 Forest Hill Drive, Hollywood, FL 33026', close: '11/13/2026', co: 1698.99 },
+      { txn: '6467542', agent: 'Stephanie Jimenez', address: '10975 Northwest 27th Place, Sunrise, FL 33322', close: '11/24/2026', co: 2159.00 },
+      { txn: '6453773', agent: 'Pilar Moscoso', address: '16679 Hemingway Dr, Weston, FL 33326', close: '11/02/2026', co: 0.00 },
+      { txn: '6453773', agent: 'Hernan Moscoso PA', address: '16679 Hemingway Dr, Weston, FL 33326', close: '11/02/2026', co: 901.87 },
+      { txn: '6469074', agent: 'Hernan Moscoso PA', address: '16731 Hemingway Dr, Weston, FL 33326', close: '11/25/2026', co: 901.87 },
+      { txn: '6458591', agent: 'America Ramirez', address: '3340 N Pinewalk Dr N, 1527, Margate, FL 33063', close: '11/28/2026', co: 315.00 },
+      { txn: '6304420', agent: 'Albert Vasquez', address: '8395 Southwest 73rd Avenue, 509, Miami, FL 33143', close: '11/23/2026', co: 0.00 }
+    ],
     note: 'November MTD as of Nov 30. Co$, production and growth from Command Month End Close (Key Metrics in balance with the KW Financial Statement; Command total projected Co$ $65,571.61 = $47,768.89 closed + $17,802.72 pending). BTF ($3,600) and Other OI ($10,250 total OI minus BTF) from the Nov 30 Income Statement, which ties to Command Co$. Growth from the Nov 30 Additions & Removals report. Projected BTF, next-month income and recruiting appointments are pending.',
     income: { collectedCo: 47768.89, collectedBtf: 3600.00, collectedOtherOi: 6650.00, projectedCo: 17802.72, projectedBtf: null },
     production: {
@@ -481,6 +516,42 @@ function renderCompare() {
 /* ============================================================
    MARKET CENTER DETAIL (Pines layout)
    ============================================================ */
+/* Pending transactions: [{ txn, agent, address, close, co }] from the Company Dollar Total Pending report */
+function renderPending(mc) {
+  let list = Array.isArray(mc.pending) ? mc.pending.slice() : null;
+  const asOf = mc.pendingAsOf ? ' · As of ' + esc(mc.pendingAsOf) : '';
+  if (!list || !list.length) {
+    return `<div class="section-header"><span>Pending Transactions</span><span class="tag">${list ? 'None pending' : 'Awaiting Co$ Pending report'}${asOf}</span></div>
+    <div class="pend-empty">${list ? 'No transactions are pending for this market center.' : 'Pending transactions will be listed here once the Company Dollar Total Pending report is loaded.'}</div>`;
+  }
+  const t = s => { const d = Date.parse(s); return isNaN(d) ? Infinity : d; };
+  // One line per transaction: agents on the same Txn ID are combined and their Co$ summed
+  const byTxn = new Map();
+  for (const x of list) {
+    const k = x.txn ?? Symbol();
+    const g = byTxn.get(k);
+    if (!g) byTxn.set(k, { ...x, agents: [x.agent], co: Number(x.co) || 0 });
+    else { if (!g.agents.includes(x.agent)) g.agents.push(x.agent); g.co += Number(x.co) || 0; }
+  }
+  list = [...byTxn.values()].map(g => ({ ...g, agent: g.agents.filter(Boolean).join(' / ') }));
+  list.sort((a, b) => t(a.close) - t(b.close));
+  const total = list.reduce((s, x) => s + (Number(x.co) || 0), 0);
+  const txns = list.length;
+  const rows = list.map(x => `<tr>
+      <td class="id">${esc(x.txn ?? DASH)}</td>
+      <td class="ag">${esc(x.agent ?? DASH)}</td>
+      <td>${esc(x.address ?? DASH)}</td>
+      <td class="dt">${esc(x.close ?? DASH)}</td>
+      <td class="r co${Number(x.co) ? '' : ' zero'}">${money(x.co, true)}</td>
+    </tr>`).join('');
+  return `<div class="section-header"><span>Pending Transactions</span><span class="tag">${txns} transaction${txns === 1 ? '' : 's'} · ${money(total, true)} Co$${asOf}</span></div>
+    <div class="pend-wrap"><table class="pend">
+      <thead><tr><th>Txn ID</th><th>Agent</th><th>Property Address</th><th>Est. Close</th><th class="r">Company Dollar</th></tr></thead>
+      <tbody>${rows}</tbody>
+      <tfoot><tr><td colspan="4">Total Pending Company Dollar</td><td class="r">${money(total, true)}</td></tr></tfoot>
+    </table></div>`;
+}
+
 function renderMC(mc) {
   const i = mc.income, p = mc.production, g = mc.growth, r = mc.recruiting, q = mc.p411;
   const gt = grandTotal(i);
@@ -521,6 +592,8 @@ function renderMC(mc) {
       ${prodCell('Contracts Written', p.written)}
       ${prodCell('Closed Contracts', p.closed)}
     </div>
+
+    ${renderPending(mc)}
 
     <div class="section-header"><span>Growth</span></div>
     <div class="grid g4">
