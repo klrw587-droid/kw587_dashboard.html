@@ -254,7 +254,7 @@ const MCS = [
   {
     id: 'pines', name: 'Pembroke Pines', code: 'MC587',
     address: '880 SW 145th Ave Suite 102 · Pembroke Pines, FL 33027 · 954.237.0400',
-    updated: 'Dec 2, 2026 · 5:23 PM',
+    updated: 'Dec 4, 2026 · 12:46 PM',
     pendingAsOf: 'Dec 2, 2026',
     pending: [
       { txn: '6452709', agent: 'Kyanne E. Anderson', address: '4768 West Atlantic Boulevard, Margate, FL 33063', close: '12/01/2026', co: 630.00 },
@@ -297,27 +297,27 @@ const MCS = [
       { txn: '6286216', agent: 'Ben Zuber', address: '2014 NE 3RD PLACE, GAINESVILLE, FL 32641', close: '12/09/2026', co: 0.00 },
       { txn: '6308443', agent: 'Ben Zuber', address: '1324 N 24th Ave, Hollywood, FL 33020', close: '12/02/2026', co: 0.00 }
     ],
-    note: 'December MTD as of Dec 2. Nothing has closed or posted yet (Dec Income Statement shows $0 current). Projected Co$ is the Dec 2 Total Pending report: 31 pending units, $8.61M volume, $236,183.50 GCI → $29,413.17 Co$. Associate count carried from Nov 30. December listings, contracts written, growth, projected BTF and recruiting are pending. Annual figures are YTD from the December Income Statement (Jan–Nov).',
-    income: { collectedCo: 0, collectedBtf: 0, collectedOtherOi: 0, projectedCo: 29413.17, projectedBtf: null },
+    note: 'December MTD as of Dec 4. Income, production and agent count from the Command Month End Close page (in balance with the KW financial statement): $2,203.12 Co$ closed + $41,711.08 pending = $43,914.20 projected. BTF and Other OI from the Dec 4 Income Statement. Growth from the Dec 4 Additions & Removals report (0 added, 1 removed). The pending transaction list below is still the Dec 2 report and will refresh with the next Co$ Pending pull. Annual figures are YTD from the December Income Statement through Dec 4.',
+    income: { collectedCo: 2203.12, collectedBtf: 600.00, collectedOtherOi: 0, projectedCo: 41711.08, projectedBtf: null },
     production: {
       nextMo: null,
-      listings: { units: null, vol: null },
-      written:  { units: null, vol: null },
-      closed:   { units: 0, vol: 0 }
+      listings: { units: 5, vol: 2825000 },
+      written:  { units: 8, vol: 2705250 },
+      closed:   { units: 5, vol: 836400 }
     },
     growth: {
-      grossR1: null, grossR2: null, recruitedNames: null,
-      offboarded: null, offboardedNames: null,
-      net: null, count: 167, countDate: 'As of Nov 30'
+      grossR1: 0, grossR2: 0, recruitedNames: null,
+      offboarded: 1, offboardedNames: 'Dylan Brockman P.A. (VR/D)',
+      net: -1, count: 166, countDate: 'As of Dec 4'
     },
-    recruiting: { r1Appts: null, r1Gross: null, r2Appts: null, r2Gross: null, added: null, addedNames: null, removed: null },
+    recruiting: { r1Appts: null, r1Gross: null, r2Appts: null, r2Gross: null, added: 0, addedNames: null, removed: 1 },
     annual: {
-      through: 'Nov 30', monthsElapsed: 11,
-      gci:         { ytd: 7042017.59, budget: 12675000.00 },
-      co:          { ytd: 613027.56,  budget: 1102725.00 },
-      otherOi:     { ytd: 223231.82,  budget: 234300.00 },
-      btf:         { ytd: 101400.00,  budget: 135000.00 },
-      ownerProfit: { ytd: 60991.89,   budget: 404532.84 }
+      through: 'Dec 4', monthsElapsed: 11,
+      gci:         { ytd: 7065057.59, budget: 12675000.00 },
+      co:          { ytd: 615230.68,  budget: 1102725.00 },
+      otherOi:     { ytd: 223831.82,  budget: 234300.00 },
+      btf:         { ytd: 102000.00,  budget: 135000.00 },
+      ownerProfit: { ytd: 52926.77,   budget: 404532.84 }
     },
     p411: {
       p1: { agentsGoal: 103, coGoal: 364120, agents: 48, co: 89000 },
@@ -325,8 +325,8 @@ const MCS = [
       p3: { text: 'Tell our story through social media via agent interviews, classes & videography', unplugged: 18, viewership: 370 }
     },
     trends: {
-      co:    [26621, 24430, 25133, 66019, 55031, 37234, 59866, 55101, 71170, 32248, 54654, 0],
-      units: [34, 52, 48, 44, 79, 54, 65, 60, 69, 44, 55, 0]
+      co:    [26621, 24430, 25133, 66019, 55031, 37234, 59866, 55101, 71170, 32248, 54654, 2203],
+      units: [34, 52, 48, 44, 79, 54, 65, 60, 69, 44, 55, 5]
     }
   },
   emptyMC('miami-beach', 'Miami Beach', 'MC632')
