@@ -179,6 +179,10 @@ table.pend { width: 100%; border-collapse: collapse; min-width: 640px; }
 .pend td.co.zero { color: var(--empty); font-weight: 500; }
 .pend tfoot td { background: var(--bg); font-weight: 700; font-size: 10px; border-bottom: none; }
 .pend-empty { background: var(--panel); padding: 18px 20px; font-size: 10px; color: var(--empty); letter-spacing: 0.06em; }
+.pend tr.past td { background: rgba(155,44,44,0.07); }
+.pend tr.past td:first-child { box-shadow: inset 3px 0 0 var(--red); }
+.pend tr.past td.dt { color: var(--red); font-weight: 700; }
+.flag { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 3px; background: var(--red); color: #FAF9F6; font-size: 7px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; vertical-align: 1px; }
 
 [hidden] { display: none !important; }
 
@@ -590,17 +594,23 @@ function renderPending(mc) {
     else { if (!g.agents.includes(x.agent)) g.agents.push(x.agent); g.co += Number(x.co) || 0; }
   }
   list = [...byTxn.values()].map(g => ({ ...g, agent: g.agents.filter(Boolean).join(' / ') }));
-  list.sort((a, b) => t(a.close) - t(b.close));
+  list.sort((a, b) => t(a.close) - t(b.close) || String(a.agent).localeCompare(String(b.agent)));
+  // Outstanding = estimated close date is before today (checked each time the page loads)
+  const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  const isPast = x => t(x.close) < today;
+  const past = list.filter(isPast);
+  const pastCo = past.reduce((s, x) => s + (Number(x.co) || 0), 0);
   const total = list.reduce((s, x) => s + (Number(x.co) || 0), 0);
   const txns = list.length;
-  const rows = list.map(x => `<tr>
+  const rows = list.map(x => `<tr${isPast(x) ? ' class="past" title="Estimated close date has passed"' : ''}>
       <td class="id">${esc(x.txn ?? DASH)}</td>
       <td class="ag">${esc(x.agent ?? DASH)}</td>
       <td>${esc(x.address ?? DASH)}</td>
-      <td class="dt">${esc(x.close ?? DASH)}</td>
+      <td class="dt">${esc(x.close ?? DASH)}${isPast(x) ? '<span class="flag">Outstanding</span>' : ''}</td>
       <td class="r co${Number(x.co) ? '' : ' zero'}">${money(x.co, true)}</td>
     </tr>`).join('');
   return `<div class="section-header"><span>Pending Transactions</span><span class="tag">${txns} transaction${txns === 1 ? '' : 's'} · ${money(total, true)} Co$${asOf}</span></div>
+    ${past.length ? `<div class="note-bar" style="color:var(--red);font-style:normal;font-weight:600;">${past.length} outstanding · ${money(pastCo, true)} Co$ with an estimated close date before today, marked in red below</div>` : ''}
     <div class="pend-wrap"><table class="pend">
       <thead><tr><th>Txn ID</th><th>Agent</th><th>Property Address</th><th>Est. Close</th><th class="r">Company Dollar</th></tr></thead>
       <tbody>${rows}</tbody>
