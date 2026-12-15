@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Level 5 Leadership Dashboard</title>
+<meta name="claude:search" content="A leadership dashboard for a real estate brokerage group, with tabs for combined totals, a side-by-side comparison and each market center. It shows monthly income, projected revenue, production, agent growth, pending transactions and year-to-date results against budget, in deep green and gold with bar and line charts. Also known as a KPI dashboard, flash report or scorecard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -258,61 +259,59 @@ const MCS = [
   {
     id: 'pines', name: 'Pembroke Pines', code: 'MC587',
     address: '880 SW 145th Ave Suite 102 · Pembroke Pines, FL 33027 · 954.237.0400',
-    updated: 'Dec 10, 2026 · 5:13 PM',
-    pendingAsOf: 'Dec 10, 2026',
+    updated: 'Dec 15, 2026 · 11:31 AM',
+    pendingAsOf: 'Dec 15, 2026',
     pending: [
-      { txn: '6502537', agent: 'Nakeysha Black Nichols', address: '1861 W Eagle Trace Blvd W, Coral Springs, FL 33071', close: '12/11/2026', co: 7391.25 },
       { txn: '6462842', agent: 'Mike Chugani', address: '18413 Southwest 1st Street, Pembroke Pines, FL 33029', close: '12/01/2026', co: 100.00 },
-      { txn: '6517403', agent: 'Mike Chugani', address: '1950 S Ocean Dr, 7A, Hallandale Beach, FL 33009', close: '12/14/2026', co: 2170.00 },
+      { txn: '6517403', agent: 'Mike Chugani', address: '1950 S Ocean Dr, 7A, Hallandale Beach, FL 33009', close: '12/14/2026', co: 1627.50 },
       { txn: '6236048', agent: 'Mark Cintron', address: '200 NE 12th Ave, 1D, Hallandale Beach, FL 33009', close: '12/15/2026', co: 105.00 },
       { txn: '6446687', agent: 'Mark Cintron', address: '1928 Wilson St, 3, Hollywood, FL 33020', close: '12/01/2026', co: 101.25 },
-      { txn: '6463650', agent: 'Mark Cintron', address: '4870 Northwest 102nd Avenue, 103-7, Doral, FL 33178', close: '12/11/2026', co: 912.60 },
-      { txn: '6487111', agent: 'Mark Cintron', address: '1201 Southwest 142nd Avenue, Miami, FL 33184', close: '12/10/2026', co: 1560.00 },
       { txn: '6514942', agent: 'Mark Cintron', address: '15776 NW 91st Ct, Miami Lakes, FL 33018', close: '12/18/2026', co: 759.37 },
+      { txn: '6524801', agent: 'Mark Cintron', address: '7876 Northwest 189th Street, Hialeah, FL 33015', close: '12/24/2026', co: 1160.25 },
       { txn: '5997290', agent: 'Melissa Curley', address: '2341 SW 84th Ave, Davie, FL 33324', close: '12/01/2026', co: 1618.50 },
       { txn: '6469088', agent: 'Ana Feo', address: '11092 Topeka Place, Cooper City, FL 33026', close: '12/01/2026', co: 1009.80 },
       { txn: '6469837', agent: 'Jose Fernandez', address: '900 Bay Drive, #313, Miami Beach, FL 33141', close: '12/10/2026', co: 877.50 },
-      { txn: '6478242', agent: 'Stephanie Jimenez', address: '8854 West 33rd Avenue, Hialeah, FL 33018', close: '12/09/2026', co: 3181.01 },
       { txn: '6516101', agent: 'Ysleyda Liriano', address: '904 NW 6th Ter, Hallandale Beach, FL 33009', close: '12/11/2026', co: 2170.00 },
-      { txn: '6300927', agent: 'Hernan Moscoso PA', address: '13875 NW 20th St, Pembroke Pines, FL 33028', close: '12/09/2026', co: 4275.00 },
       { txn: '6469088', agent: 'Hernan Moscoso PA', address: '11092 Topeka Place, Cooper City, FL 33026', close: '12/01/2026', co: 1795.20 },
       { txn: '6469085', agent: 'Barbara Parlavecchio', address: '6549 Sleepy Willow Way, 6549, Delray Beach, FL 33484', close: '12/16/2026', co: 300.00 },
       { txn: '6501191', agent: 'Anileidy Perez', address: '10 Southwest South River Drive, Miami, FL 33130', close: '12/17/2026', co: 751.87 },
+      { txn: '6524741', agent: 'Gabriela Rodriguez P.A.', address: '11031 NW 22nd St, Pembroke Pines, FL 33026', close: '12/14/2026', co: 3533.25 },
+      { txn: '6524838', agent: 'Gabriela Rodriguez P.A.', address: '11031 NW 22nd St, Pembroke Pines, FL 33026', close: '12/14/2026', co: 0.00 },
+      { txn: '6520434', agent: 'Nidia Rosario', address: '1400 Southwest 124th Terrace, #414Q, Pembroke Pines, FL 33027', close: '12/11/2026', co: 371.70 },
       { txn: '6506819', agent: 'Sabrina Rosen', address: '620 SW 147th Ter, Pembroke Pines, FL 33027', close: '12/16/2026', co: 0.00 },
       { txn: '6506840', agent: 'Sabrina Rosen', address: '325 Somerset Way, Weston, FL 33326', close: '12/16/2026', co: 0.00 },
       { txn: '6472801', agent: 'Liset Samper', address: '675 Northwest 85th Court, #8-111, Miami, FL 33126', close: '12/01/2026', co: 120.75 },
       { txn: '6513056', agent: 'Christopher Tello P.A.', address: '2465 Southwest 132nd Terrace, Miramar, FL 33027', close: '12/21/2026', co: 0.00 },
       { txn: '6236048', agent: 'Albert Vasquez', address: '200 NE 12th Ave, 1D, Hallandale Beach, FL 33009', close: '12/15/2026', co: 0.00 },
-      { txn: '6463650', agent: 'Albert Vasquez', address: '4870 Northwest 102nd Avenue, 103-7, Doral, FL 33178', close: '12/11/2026', co: 0.00 },
       { txn: '6472801', agent: 'Albert Vasquez', address: '675 Northwest 85th Court, #8-111, Miami, FL 33126', close: '12/01/2026', co: 0.00 },
       { txn: '6484840', agent: 'Albert Vasquez', address: '18510 NW 18th St, Pembroke Pines, FL 33029', close: '12/15/2026', co: 0.00 },
-      { txn: '6487111', agent: 'Albert Vasquez', address: '1201 Southwest 142nd Avenue, Miami, FL 33184', close: '12/10/2026', co: 0.00 },
       { txn: '6501191', agent: 'Albert Vasquez', address: '10 Southwest South River Drive, Miami, FL 33130', close: '12/17/2026', co: 0.00 },
       { txn: '6514942', agent: 'Albert Vasquez', address: '15776 NW 91st Ct, Miami Lakes, FL 33018', close: '12/18/2026', co: 0.00 },
+      { txn: '6524801', agent: 'Albert Vasquez', address: '7876 Northwest 189th Street, Hialeah, FL 33015', close: '12/24/2026', co: 0.00 },
       { txn: '6286216', agent: 'Ben Zuber', address: '2014 NE 3RD PLACE, GAINESVILLE, FL 32641', close: '12/09/2026', co: 0.00 },
       { txn: '6462750', agent: 'Ben Zuber', address: '2449 SE 10TH AVENUE, GAINESVILLE, FL 32641', close: '12/21/2026', co: 0.00 }
     ],
-    note: 'December MTD as of Dec 10. Income and production from the Command Month End Close page (in balance with the KW financial statement): $21,606.57 Co$ closed + $29,199.10 pending = $50,805.67 projected. BTF and Other OI from the Dec 10 Income Statement. Growth: no change since Dec 9 — 0 added, 3 removed (Dylan Brockman, Zahara Ford, Patricia Espinal Kranwinkel), associate count 164. Pending transactions are from the Dec 10 Total Pending report: 23 units, $9.89M volume, $292,814.50 GCI → $29,199.10 Co$ (ties to Command). Annual figures are YTD from the December Income Statement through Dec 10.',
-    income: { collectedCo: 21606.57, collectedBtf: 3000.00, collectedOtherOi: 7150.00, projectedCo: 29199.10, projectedBtf: null },
+    note: 'December MTD as of Dec 15. Income and production from the Command Month End Close page (in balance with the KW financial statement): $39,272.83 Co$ closed + $16,401.94 pending = $55,674.77 projected. BTF ($3,300) and Other OI ($7,150) from the Dec 15 Income Statement. Growth from the Dec 15 Additions & Removals report: 0 added, 4 removed (Dylan Brockman P.A., Gerard Albert, Patricia Espinal Kranwinkel, Zahara Ford), associate count 163. Pending transactions are from the Dec 15 Total Pending report: 22 units, $8.29M volume, $209,243.00 GCI → $16,401.94 Co$ (ties to Command). Projected BTF is blank: the Proj BTF tab has no December rows yet. Annual figures are YTD from the December Income Statement through Dec 15.',
+    income: { collectedCo: 39272.83, collectedBtf: 3300.00, collectedOtherOi: 7150.00, projectedCo: 16401.94, projectedBtf: null },
     production: {
       nextMo: null,
-      listings: { units: 15, vol: 13830400 },
-      written:  { units: 18, vol: 6387200 },
-      closed:   { units: 27, vol: 5857025 }
+      listings: { units: 19, vol: 16284200 },
+      written:  { units: 25, vol: 8800525 },
+      closed:   { units: 33, vol: 9664025 }
     },
     growth: {
       grossR1: 0, grossR2: 0, recruitedNames: null,
-      offboarded: 3, offboardedNames: 'Dylan Brockman P.A. (VR/D), Zahara Ford, Patricia Espinal Kranwinkel',
-      net: -3, count: 164, countDate: 'As of Dec 10'
+      offboarded: 4, offboardedNames: 'Dylan Brockman P.A. (VR/D), Gerard Albert (VR/D), Patricia Espinal Kranwinkel, Zahara Ford',
+      net: -4, count: 163, countDate: 'As of Dec 15'
     },
-    recruiting: { r1Appts: null, r1Gross: null, r2Appts: null, r2Gross: null, added: 0, addedNames: null, removed: 3 },
+    recruiting: { r1Appts: null, r1Gross: null, r2Appts: null, r2Gross: null, added: 0, addedNames: null, removed: 4 },
     annual: {
-      through: 'Dec 10', monthsElapsed: 11,
-      gci:         { ytd: 7203183.59, budget: 12675000.00 },
-      co:          { ytd: 634634.13,  budget: 1102725.00 },
-      otherOi:     { ytd: 233381.82,  budget: 234300.00 },
-      btf:         { ytd: 104400.00,  budget: 135000.00 },
-      ownerProfit: { ytd: 81827.10,   budget: 404532.84 }
+      through: 'Dec 15', monthsElapsed: 11,
+      gci:         { ytd: 7330682.59, budget: 12675000.00 },
+      co:          { ytd: 652300.39,  budget: 1102725.00 },
+      otherOi:     { ytd: 233681.82,  budget: 234300.00 },
+      btf:         { ytd: 104700.00,  budget: 135000.00 },
+      ownerProfit: { ytd: 83161.48,   budget: 404532.84 }
     },
     p411: {
       p1: { agentsGoal: 103, coGoal: 364120, agents: 48, co: 89000 },
@@ -320,8 +319,8 @@ const MCS = [
       p3: { text: 'Tell our story through social media via agent interviews, classes & videography', unplugged: 18, viewership: 370 }
     },
     trends: {
-      co:    [26621, 24430, 25133, 66019, 55031, 37234, 59866, 55101, 71170, 32248, 54654, 21607],
-      units: [34, 52, 48, 44, 79, 54, 65, 60, 69, 44, 55, 27]
+      co:    [26621, 24430, 25133, 66019, 55031, 37234, 59866, 55101, 71170, 32248, 54654, 39273],
+      units: [34, 52, 48, 44, 79, 54, 65, 60, 69, 44, 55, 33]
     }
   },
   emptyMC('miami-beach', 'Miami Beach', 'MC632')
